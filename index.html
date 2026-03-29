@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Beatriz ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #ui {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #ui .love {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -225px 0 0 -225px;
+    }
+
+    #ui .love_word {
+      color: #ea80b0;
+      font-size: 1.4rem;
+      transform: translateY(-100%) rotateZ(-30deg);
+      text-shadow: 0 0 10px #fff;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    #ui .love_horizontal {
+      animation: horizontal 10000ms infinite alternate ease-in-out;
+      animation-delay: calc(var(--i) * -300ms);
+    }
+
+    #ui .love_vertical {
+      animation: vertical 20000ms infinite linear;
+      animation-delay: calc(var(--i) * -300ms);
+    }
+
+    @keyframes horizontal {
+      from { transform: translateX(0px); }
+      to { transform: translateX(450px); }
+    }
+
+    @keyframes vertical {
+      0% { transform: translateY(180px); }
+      10% { transform: translateY(45px); }
+      15% { transform: translateY(4.5px); }
+      18% { transform: translateY(0px); }
+      20% { transform: translateY(4.5px); }
+      22% { transform: translateY(34px); }
+      24% { transform: translateY(64px); }
+      25% { transform: translateY(112px); }
+      30% { transform: translateY(4px); }
+      32% { transform: translateY(0px); }
+      40% { transform: translateY(45px); }
+      50% { transform: translateY(180px); }
+      75% { transform: translateY(450px); }
+      100% { transform: translateY(180px); }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      #ui .love {
+        margin: -160px 0 0 -160px;
+      }
+
+      #ui .love_word {
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+      }
+
+      @keyframes horizontal {
+        from { transform: translateX(0px); }
+        to { transform: translateX(320px); }
+      }
+
+      @keyframes vertical {
+        0% { transform: translateY(128px); }
+        10% { transform: translateY(32px); }
+        15% { transform: translateY(3px); }
+        18% { transform: translateY(0px); }
+        20% { transform: translateY(3px); }
+        22% { transform: translateY(24px); }
+        24% { transform: translateY(46px); }
+        25% { transform: translateY(80px); }
+        30% { transform: translateY(3px); }
+        32% { transform: translateY(0px); }
+        40% { transform: translateY(32px); }
+        50% { transform: translateY(128px); }
+        75% { transform: translateY(320px); }
+        100% { transform: translateY(128px); }
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Música -->
+<audio id="music" autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="ui"></div>
+
+<script>
+window.onload = () => {
+  const audio = document.getElementById("music");
+  audio.volume = 0.7;
+
+  audio.play().catch(() => {
+    document.addEventListener("click", () => audio.play(), { once: true });
+  });
+};
+
+const words = [
+  "Eu te amo, Beatriz",
+  "I love you, Beatriz",
+  "Te amo, Beatriz",
+  "Je t’aime, Beatriz",
+  "Ti amo, Beatriz",
+  "Ich liebe dich, Beatriz",
+  "愛してる、ベアトリス",
+  "사랑해, 베아트리즈",
+  "我爱你，贝阿特丽斯",
+  "أحبك، بياتريز",
+  "Я люблю тебя, Беатрис",
+  "मैं तुमसे प्यार करता हूँ, बीट्रिज़",
+  "Seni seviyorum, Beatriz",
+  "Ik hou van je, Beatriz",
+  "Jag älskar dig, Beatriz",
+  "Kocham cię, Beatriz",
+  "Σ’ αγαπώ, Beatriz",
+  "אני אוהב אותך, Beatriz"
+];
+
+const ui = document.getElementById("ui");
+
+for (let i = 0; i < 80; i++) {
+  const word = words[i % words.length];
+
+  const love = document.createElement("div");
+  love.className = "love";
+  love.style.setProperty("--i", i + 1);
+
+  love.innerHTML = `
+    <div class="love_horizontal">
+      <div class="love_vertical">
+        <div class="love_word">${word}</div>
+      </div>
+    </div>
+  `;
+
+  ui.appendChild(love);
+}
+</script>
+
+</body>
+</html>
